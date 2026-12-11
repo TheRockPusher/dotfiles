@@ -10,6 +10,7 @@ export ELECTRON_OZONE_PLATFORM_HINT=wayland
 export PATH=$PATH:/home/calhau/.local/bin
 export EDITOR=nvim
 export SYSTEMD_LESS=FRXMK
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh
 
 export TERM=xterm-256color
 
@@ -31,7 +32,8 @@ export W3M_DIR=$HOME/.local/state/w3m
 export HYPRSHOT_DIR=$HOME/Pictures/Screenshots
 export CUDA_CACHE_PATH=$XDG_CACHE_HOME/nv
 export DOTNET_CLI_HOME=$XDG_DATA_HOME/dotnet
-export PYENV_ROOT=$XDG_DATA_HOME/pyenv
 export RENPY_PATH_TO_SAVES=$XDG_DATA_HOME/renpy
 
 export _JAVA_AWT_WM_NONREPARENTING=1
+
+export XDG_DATA_DIRS=/home/calhau/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share

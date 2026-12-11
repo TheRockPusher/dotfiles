@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# sysup: full system update followed by the checks worth doing after one.
+set -uo pipefail
+
+step() { printf '\n\033[1m== %s\033[0m\n' "$1"; }
+
+step "1/5 Update (official packages and AUR)"
+paru -Syu || { echo "Update did not finish; fix that before anything else."; exit 1; }
+
+step "2/5 New default config files waiting for a decision (.pacnew)"
+pacnew=$(find /etc -name '*.pacnew' 2>/dev/null)
+if [ -n "$pacnew" ]; then echo "$pacnew"; echo "Compare each with the file beside it, or run: sudo pacdiff"; else echo "none"; fi
+
+step "3/5 Packages nothing needs any more"
+orphans=$(pacman -Qdtq)
+if [ -n "$orphans" ]; then echo "$orphans"; echo "Remove with: sudo pacman -Rns \$(pacman -Qdtq)"; else echo "none"; fi
+
+step "4/5 Services that failed"
+failed=$(systemctl --failed --no-legend --plain; systemctl --user --failed --no-legend --plain)
+if [ -n "$failed" ]; then echo "$failed"; else echo "none"; fi
+
+step "5/5 Restart needed?"
+running=$(uname -r)
+if [ -d "/usr/lib/modules/$running" ]; then
+  echo "no: running kernel $running is still installed"
+else
+  echo "YES: the running kernel ($running) was replaced. Restart before plugging in new devices or starting VMs."
+fi

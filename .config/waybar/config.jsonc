@@ -7,7 +7,7 @@
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
-        "hyprland/workspaces",
+        "ext/workspaces",
         "custom/media"
     ],
     "modules-center": [
@@ -30,26 +30,19 @@
 	   "orientation": "horizontal",
            "modules": ["custom/notification", "custom/power"]
 	},
-	"hyprland/workspaces": {
-         "all-outputs": false,
-         "warp-on-scroll": false,
+	"ext/workspaces": {
+         "sort-by-name": true,
 	 "on-click": "activate",
          "format": "{icon}",
          "format-icons": {
-             //"1": "",
-             //"2": "",
-             //"3": "",
-             //"4": "",
-             //"5": "",
-	     "1": "1",
-	     "2": "2",
-	     "3": "3",
-	     "4": "4",
+             "1": "1",
+             "2": "2",
+             "3": "3",
+             "4": "4",
              "5": "5",
              "active": "",
-	     "urgent": ""
-             //"focused": ""
-             //"default": ""
+	     "urgent": "",
+             "default": ""
          }
 	},
 	"hyprland/window": {

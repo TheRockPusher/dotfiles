@@ -1,8 +1,10 @@
 unset MAIL             # completely remove the MAIL variable
 
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH=$PATH:$HOME/.local/share/go/bin
-
 export PATH="$HOME/.local/share/npm-global/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 # Create Zinit dir 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
@@ -46,7 +48,7 @@ bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 
 # HISTORY
-HISTSIZE=5000
+HISTSIZE=100000
 HISTFILE="$XDG_STATE_HOME"/zsh/history
 SAVEHIST=$HISTSIZE
 HISTDUP=erase
@@ -95,6 +97,4 @@ bindkey "^[[3~" delete-char
 
 
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
